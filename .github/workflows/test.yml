@@ -1,0 +1,24 @@
+name: Install
+
+# Installs the formula and the cask from this tap the way users do, on every change.
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  install:
+    runs-on: macos-latest
+    steps:
+      - name: Install from the tap
+        run: |
+          brew update
+          brew install eyadsibai/tap/beam-tv
+          brew test eyadsibai/tap/beam-tv
+          brew install --cask eyadsibai/tap/beam
+      - name: It runs
+        run: |
+          beam help | head -3
+          test -d /Applications/Beam.app
+          codesign --verify --verbose /Applications/Beam.app
+          ! xattr -p com.apple.quarantine /Applications/Beam.app 2>/dev/null
+          open /Applications/Beam.app && sleep 5 && pgrep -x Beam
