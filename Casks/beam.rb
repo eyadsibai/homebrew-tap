@@ -2,7 +2,7 @@
 # Casks/beam.rb) gets the release's version and sha256 from release.yml.
 cask "beam" do
   version "0.3.0"
-  sha256 "f1f950d3ef9236c76448c27326637894906bf92c5425313d485335733968b2cb"
+  sha256 "ddc4b6a40072782b7a47ef6108cd3a9b3a2e3d906bdce2bb117c5c43da917a7b"
 
   url "https://github.com/eyadsibai/beam-tv/releases/download/v#{version}/Beam-macOS.zip"
   name "Beam"
