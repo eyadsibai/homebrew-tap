@@ -4,8 +4,8 @@
 class BeamTv < Formula
   desc "Control LG, Samsung, Android/Google and DLNA TVs and Sonos speakers"
   homepage "https://github.com/eyadsibai/beam-tv"
-  url "https://github.com/eyadsibai/beam-tv/archive/refs/tags/v0.4.0.tar.gz"
-  sha256 "1b3a1fea4be0fea1584150e5cb76c28f77737989a9cbaccbfedffdd58dac9652"
+  url "https://github.com/eyadsibai/beam-tv/archive/refs/tags/v0.5.0.tar.gz"
+  sha256 "e92e39e258f1a90d2fc9f5314a9bdac556ab1aa5c6a878e876986c945acbdf35"
   license "MIT"
   head "https://github.com/eyadsibai/beam-tv.git", branch: "main"
 
@@ -32,6 +32,14 @@ class BeamTv < Formula
     end
     rm bin_dir/"tv-screen" # Linux only (Hyprland, Sunshine)
     tools.each { |t| bin.install_symlink bin_dir/t }
+
+    # Tab completion: bash-completion loads a file per command, so each links to beam's
+    completions = libexec/".local/share"
+    bash_completion.install completions/"bash-completion/completions/beam"
+    (tools - ["beam"]).each { |t| bash_completion.install_symlink bash_completion/"beam" => t }
+    zsh_completion.install completions/"zsh/site-functions/_beam"
+    fish_completion.install tools.map { |t| ".config/fish/completions/#{t}.fish" }
+    rm_r [completions/"bash-completion", completions/"zsh"] # the links left there point at nothing now
     pkgshare.install "examples"
   end
 
@@ -52,5 +60,7 @@ class BeamTv < Formula
     assert_match "cast play", shell_output("#{bin}/cast --help")
     ENV["HOME"] = testpath
     system bin/"beam", "tvs"
+    assert_match "_beam", (bash_completion/"lgtv").read
+    assert_path_exists fish_completion/"beam.fish"
   end
 end
