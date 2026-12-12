@@ -4,8 +4,8 @@
 class BeamTv < Formula
   desc "Control LG, Samsung, Android/Google and DLNA TVs and network speakers"
   homepage "https://github.com/eyadsibai/beam-tv"
-  url "https://github.com/eyadsibai/beam-tv/archive/refs/tags/v0.6.1.tar.gz"
-  sha256 "7ed7ed467814ee7f34dfe68d3a7bc39f2a34a10525a70b5f4ab1b687f2f8ca01"
+  url "https://github.com/eyadsibai/beam-tv/archive/refs/tags/v0.7.0.tar.gz"
+  sha256 "8f98e0a4baec8d64aef5231d04210fc9eaa82bffba182199dd594a58d23c4c47"
   license "MIT"
   head "https://github.com/eyadsibai/beam-tv.git", branch: "main"
 
@@ -34,7 +34,7 @@ class BeamTv < Formula
       inreplace bin_dir/t, "#!/usr/bin/env python3", "#!#{python}"
     end
     # dlna is a small sh script that runs the Go beam-core beside it (its Python version
-    # is the fallback when there's none)
+    # is the fallback when there's none), and beam runs it for the commands Go has
     inreplace bin_dir/"dlna", "${BEAM_PYTHON:-python3}", "${BEAM_PYTHON:-#{python}}"
     cd "core" do
       system "go", "build", *std_go_args(output: bin_dir/"beam-core", ldflags: "-s -w"), "./cmd/beam-core"
@@ -82,6 +82,8 @@ class BeamTv < Formula
     # dlna is the Go beam-core's
     assert_match "dlna seek", shell_output("#{libexec}/.local/bin/beam-core dlna --help")
     assert_match "dlna seek", shell_output("#{bin}/dlna --help")
+    # and the Go beam is in it
+    assert_match(/^Tools: .*\bbeam\b/, shell_output("#{libexec}/.local/bin/beam-core --help"))
     ENV["HOME"] = testpath
     system bin/"beam", "tvs"
     assert_match "_beam", (bash_completion/"lgtv").read
