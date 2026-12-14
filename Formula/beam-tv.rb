@@ -4,8 +4,8 @@
 class BeamTv < Formula
   desc "Control LG, Samsung, Android/Google and DLNA TVs and network speakers"
   homepage "https://github.com/eyadsibai/beam-tv"
-  url "https://github.com/eyadsibai/beam-tv/archive/refs/tags/v0.7.0.tar.gz"
-  sha256 "8f98e0a4baec8d64aef5231d04210fc9eaa82bffba182199dd594a58d23c4c47"
+  url "https://github.com/eyadsibai/beam-tv/archive/refs/tags/v0.8.0.tar.gz"
+  sha256 "5acdebca5858750269b27d24ddf552f2e067fb7eb5646c676b78865c76f1fbba"
   license "MIT"
   head "https://github.com/eyadsibai/beam-tv.git", branch: "main"
 
@@ -19,9 +19,8 @@ class BeamTv < Formula
   depends_on "yt-dlp"
 
   def install
-    tools = %w[beam lgtv samsungtv androidtv cectv cast dlna]
-    # The same layout install.sh links: the tools find ../share/beam beside them (with
-    # chromecast.py, a uv script: uv fetches pychromecast for Google Cast when first used)
+    tools = %w[beam cast dlna]
+    # The same layout install.sh links: the tools find ../share/beam beside them
     libexec.install ".local"
     bin_dir = libexec/".local/bin"
     # beam needs bash 4+ and cast Python 3.11+; macOS's own are older
@@ -30,9 +29,7 @@ class BeamTv < Formula
       s.gsub! "#!/usr/bin/env bash", "#!#{Formula["bash"].opt_bin}/bash"
       s.gsub! "${BEAM_PYTHON:-python3}", "${BEAM_PYTHON:-#{python}}"
     end
-    %w[cast cectv].each do |t|
-      inreplace bin_dir/t, "#!/usr/bin/env python3", "#!#{python}"
-    end
+    inreplace bin_dir/"cast", "#!/usr/bin/env python3", "#!#{python}"
     # dlna is a small sh script that runs the Go beam-core beside it (its Python version
     # is the fallback when there's none), and beam runs it for the commands Go has
     inreplace bin_dir/"dlna", "${BEAM_PYTHON:-python3}", "${BEAM_PYTHON:-#{python}}"
@@ -86,9 +83,8 @@ class BeamTv < Formula
     assert_match(/^Tools: .*\bbeam\b/, shell_output("#{libexec}/.local/bin/beam-core --help"))
     ENV["HOME"] = testpath
     system bin/"beam", "tvs"
-    assert_match "_beam", (bash_completion/"lgtv").read
+    assert_match "_beam", (bash_completion/"cast").read
     assert_path_exists fish_completion/"beam.fish"
-    assert_path_exists libexec/".local/bin/lgtv.lock"
     assert_path_exists libexec/".local/share/beam/mpris.py.lock"
   end
 end
