@@ -4,8 +4,8 @@
 class BeamTv < Formula
   desc "Control LG, Samsung, Android/Google and DLNA TVs and network speakers"
   homepage "https://github.com/eyadsibai/beam-tv"
-  url "https://github.com/eyadsibai/beam-tv/archive/refs/tags/v0.9.0.tar.gz"
-  sha256 "c1ac9afed8c5713bd59457250646c860396310aaca94cff932c968b562616e39"
+  url "https://github.com/eyadsibai/beam-tv/archive/refs/tags/v0.10.0.tar.gz"
+  sha256 "5cc2718af3fbd008ce7413bdd49f59a94c7e46f9bb410732a12b142a2667b2c1"
   license "MIT"
   head "https://github.com/eyadsibai/beam-tv.git", branch: "main"
 
