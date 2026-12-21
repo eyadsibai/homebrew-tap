@@ -4,8 +4,8 @@
 class BeamTv < Formula
   desc "Control LG, Samsung, Android/Google and DLNA TVs and network speakers"
   homepage "https://github.com/eyadsibai/beam-tv"
-  url "https://github.com/eyadsibai/beam-tv/archive/refs/tags/v0.10.0.tar.gz"
-  sha256 "5cc2718af3fbd008ce7413bdd49f59a94c7e46f9bb410732a12b142a2667b2c1"
+  url "https://github.com/eyadsibai/beam-tv/archive/refs/tags/v0.10.1.tar.gz"
+  sha256 "fe9b2c2a4bf94d37d72c89f05dad876aa1713dd1655faf6450da479537cea895"
   license "MIT"
   head "https://github.com/eyadsibai/beam-tv.git", branch: "main"
 
@@ -18,7 +18,9 @@ class BeamTv < Formula
     libexec.install ".local"
     bin_dir = libexec/".local/bin"
     cd "core" do
-      system "go", "build", *std_go_args(output: bin_dir/"beam", ldflags: "-s -w"), "./cmd/beam"
+      flags = "-s -w"
+      flags += " -X github.com/eyadsibai/beam-tv/core/internal/version.release=v#{version}" unless build.head?
+      system "go", "build", *std_go_args(output: bin_dir/"beam", ldflags: flags), "./cmd/beam"
     end
     rm bin_dir/"tv-screen" # Linux only (Hyprland, Sunshine)
     (tools + ["beam-core"]).each { |t| bin.install_symlink bin_dir/t }
