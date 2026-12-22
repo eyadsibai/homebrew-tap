@@ -4,8 +4,8 @@
 class BeamTv < Formula
   desc "Control LG, Samsung, Android/Google and DLNA TVs and network speakers"
   homepage "https://github.com/eyadsibai/beam-tv"
-  url "https://github.com/eyadsibai/beam-tv/archive/refs/tags/v0.10.1.tar.gz"
-  sha256 "fe9b2c2a4bf94d37d72c89f05dad876aa1713dd1655faf6450da479537cea895"
+  url "https://github.com/eyadsibai/beam-tv/archive/refs/tags/v0.11.0.tar.gz"
+  sha256 "a6cd08a8bf4e76e67c2cf9cb2889d122229b63f0ac8c8b3a8d18a58536519159"
   license "MIT"
   head "https://github.com/eyadsibai/beam-tv.git", branch: "main"
 
@@ -62,11 +62,11 @@ class BeamTv < Formula
     ENV["BEAM_NO_DISCOVERY"] = "1"
     # Only Beam and FFmpeg on PATH, even when the build host has yt-dlp or Python.
     ENV["PATH"] = "#{bin}:#{Formula["ffmpeg"].opt_bin}"
-    assert_match "beam setup", shell_output("#{bin}/beam help")
+    assert_match "beam help <command>", shell_output("#{bin}/beam help")
     assert_match "cast play", shell_output("#{bin}/cast --help")
     assert_match "dlna seek", shell_output("#{bin}/beam-core dlna --help")
     assert_match "dlna seek", shell_output("#{bin}/dlna --help")
-    assert_match "beam setup", shell_output("#{bin}/beam-core beam --help")
+    assert_match "beam help <command>", shell_output("#{bin}/beam-core beam --help")
     assert_match(/^Tools: .*\bbeam\b/, shell_output("#{bin}/beam-core --help"))
     shell_output("#{bin}/beam-core --api 2>&1", 127)
     %w[beam-core cast dlna].each do |t|

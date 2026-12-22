@@ -1,8 +1,8 @@
 # Homebrew cask for Beam's menu-bar app. The tap's copy (eyadsibai/homebrew-tap,
 # Casks/beam.rb) gets the release's version and sha256 from release.yml.
 cask "beam" do
-  version "0.10.1"
-  sha256 "8f904c85cf23f7f2fc15f781a13573d5d5f31a3d6ebdec718ca7a0f49ea3217e"
+  version "0.11.0"
+  sha256 "54c2c89965398e57049afa4757c8b1bbdcd333e16ed23e07f9e6843980a627a3"
 
   url "https://github.com/eyadsibai/beam-tv/releases/download/v#{version}/Beam-macOS.zip"
   name "Beam"
