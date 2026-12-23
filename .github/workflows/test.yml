@@ -1,24 +1,36 @@
 name: Install
 
-# Installs the formula and the cask from this tap the way users do, on every change.
+# Installs the formula and the cask from this tap the way users do, on every change: under
+# the new names and under the ones from when Rimokon was called Beam.
 on:
   push:
   workflow_dispatch:
 
 jobs:
   install:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - formula: rimokon
+            cask: rimokon
+          - formula: beam-tv
+            cask: beam
+    name: install (${{ matrix.formula }})
     runs-on: macos-latest
     steps:
       - name: Install from the tap
         run: |
           brew update
-          brew install eyadsibai/tap/beam-tv
-          brew test eyadsibai/tap/beam-tv
-          brew install --cask eyadsibai/tap/beam
+          brew install --formula "eyadsibai/tap/${{ matrix.formula }}"
+          brew test "eyadsibai/tap/${{ matrix.formula }}"
+          brew install --cask "eyadsibai/tap/${{ matrix.cask }}"
       - name: It runs
         run: |
-          beam help | head -3
-          test -d /Applications/Beam.app
-          codesign --verify --verbose /Applications/Beam.app
-          ! xattr -p com.apple.quarantine /Applications/Beam.app 2>/dev/null
-          open /Applications/Beam.app && sleep 5 && pgrep -x Beam
+          rimokon --version
+          beam --version
+          test -d /Applications/Rimokon.app
+          codesign --verify --verbose /Applications/Rimokon.app
+          ! xattr -p com.apple.quarantine /Applications/Rimokon.app 2>/dev/null
+          exe=$(defaults read /Applications/Rimokon.app/Contents/Info CFBundleExecutable)
+          open /Applications/Rimokon.app && sleep 5 && pgrep -x "$exe"
