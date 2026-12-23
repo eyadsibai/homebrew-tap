@@ -24,11 +24,11 @@ rimokon setup
 
 ```sh
 brew update
-brew trust eyadsibai/tap     # needed once
+brew trust eyadsibai/tap
 brew upgrade
 ```
 
-Newer versions of Homebrew skip packages from a tap you haven't trusted, and don't tell you: without the second line you may stay on v0.12.0. It lets Homebrew use the package files from this tap.
+Newer versions of Homebrew skip packages from a tap you haven't trusted, and don't tell you: without the second line you may stay on v0.12.0. You need it only once. It lets Homebrew use the package files from this tap.
 
 That brings you the new version under the old names, `beam-tv` and `beam`. Your settings and TVs stay, and `beam` still works as a command. You can move to the new name whenever you like. Homebrew shows the steps:
 
