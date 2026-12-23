@@ -25,7 +25,9 @@ class Rimokon < Formula
     cd "core" do
       flags = "-s -w"
       flags += " -X github.com/eyadsibai/beam-tv/core/internal/version.release=v#{version}" unless build.head?
-      system "go", "build", *std_go_args(output: bin_dir/"rimokon", ldflags: flags), "./cmd/beam"
+      # (--HEAD: the folder has the new name after v0.13)
+      program = Dir.exist?("cmd/rimokon") ? "./cmd/rimokon" : "./cmd/beam"
+      system "go", "build", *std_go_args(output: bin_dir/"rimokon", ldflags: flags), program
     end
     ln_s "rimokon", bin_dir/"beam"
     rm bin_dir/"tv-screen" # Linux only (Hyprland, Sunshine)
